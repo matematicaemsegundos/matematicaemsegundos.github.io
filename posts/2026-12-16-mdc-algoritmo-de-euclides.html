@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDC e o algoritmo de Euclides · Matemática em Segundos</title>
+<meta name="description" content="Como achar o MDC sem listar divisores: o método de Euclides, dos Elementos, passo a passo e com um piso para ladrilhar.">
+<link rel="canonical" href="https://matematicaemsegundos.github.io/posts/2026-12-16-mdc-algoritmo-de-euclides.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Matemática em Segundos">
+<meta property="og:title" content="MDC e o algoritmo de Euclides · Matemática em Segundos">
+<meta property="og:description" content="Como achar o MDC sem listar divisores: o método de Euclides, dos Elementos, passo a passo e com um piso para ladrilhar.">
+<meta property="og:url" content="https://matematicaemsegundos.github.io/posts/2026-12-16-mdc-algoritmo-de-euclides.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MDC e o algoritmo de Euclides", "description": "Como achar o MDC sem listar divisores: o método de Euclides, dos Elementos, passo a passo e com um piso para ladrilhar.", "inLanguage": "pt-BR", "datePublished": "2026-12-16", "author": {"@type": "Person", "name": "Professor Jonh Cleidson da Silva"}, "publisher": {"@type": "Organization", "name": "Matemática em Segundos"}, "mainEntityOfPage": "https://matematicaemsegundos.github.io/posts/2026-12-16-mdc-algoritmo-de-euclides.html"}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../">Matemática em <b>Segundos</b></a>
+<nav><a href="../">Postagens</a><a href="../podcast.html">Podcast</a><a href="../sobre.html">Sobre o autor</a></nav>
+</div></header>
+<main class="wrap"><article>
+<p class="meta">16 de dezembro de 2026 · Professor Jonh Cleidson da Silva</p>
+<h1>MDC e o algoritmo de Euclides</h1>
+<div class="player" style="--c:var(--vi)"><b>🎧 Ouça este texto</b><audio controls preload="none" src="../assets/audio/2026-12-16-mdc-algoritmo-de-euclides.mp3"></audio></div>
+
+
+<p>Um piso de 252 cm por 105 cm precisa ser coberto com ladrilhos quadrados, sem cortar nenhum. Qual é o maior ladrilho possível? Muita gente começa listando divisores dos dois números. Funciona, mas dá trabalho. Existe um caminho bem mais curto, e ele está nos <em>Elementos</em>, de Euclides.</p>
+
+<h2>O que é o MDC</h2>
+<p>O <strong>máximo divisor comum (MDC)</strong> de dois números é o maior número que divide os dois ao mesmo tempo. No piso, o lado do maior ladrilho quadrado é exatamente o MDC entre 252 e 105.</p>
+
+<h2>O método de Euclides</h2>
+<p>Nos <em>Elementos</em>, de Euclides, a Proposição 2 do Livro VII ensina a achar a &ldquo;maior medida comum&rdquo; de dois números. Hoje chamamos isso de algoritmo de Euclides, e a ideia é simples: <strong>divida, pegue o resto e repita com o resto</strong>. Quando o resto der zero, o último divisor é o MDC. Veja com o nosso piso:</p>
+<div class="ex">
+<p>252 = 2 × 105 + 42</p>
+<p>105 = 2 × 42 + 21</p>
+<p>42 = 2 × 21 + 0</p>
+<p>O último divisor foi <strong>21</strong>. Logo, MDC(252, 105) = 21.</p>
+</div>
+<p>O maior ladrilho tem 21 cm de lado. Conferindo: 252 ÷ 21 = 12 e 105 ÷ 21 = 5, então o piso leva 12 × 5 = 60 ladrilhos, sem corte e sem sobra.</p>
+
+<h2>Por que funciona</h2>
+<p>Se um número divide 252 e 105, ele também divide o resto 42, porque 42 = 252 − 2 × 105. Então os divisores comuns de 252 e 105 são os mesmos de 105 e 42. A cada passo o problema fica menor, sem perder nada. Quando o resto zera, sobra só o maior deles.</p>
+
+<h2>Onde isso aparece hoje</h2>
+<p>O MDC serve para simplificar fração (84/126 vira 2/3, porque MDC(84, 126) = 42), para dividir coisas em grupos iguais e para cortar peças sem desperdício. E tem mais: uma versão ampliada do método, chamada <strong>algoritmo de Euclides estendido</strong>, é usada para calcular o inverso modular, que entra na geração das chaves do RSA, um sistema de criptografia. Ou seja, uma ideia dos <em>Elementos</em> trabalha escondida na segurança de transações digitais.</p>
+
+<h2>Na próxima vez</h2>
+<p>Diante de dois números, não liste divisores: divida, pegue o resto e repita. É rápido, é seguro e dá para fazer de cabeça em segundos.</p>
+
+<p class="sig">Professor Jonh Cleidson da Silva</p>
+<p class="noprint"><a class="btn" href="../">← Todas as postagens</a> <button class="btn" onclick="window.print()">🖨️ Imprimir ou salvar em PDF</button></p>
+</article></main>
+<footer><div class="wrap">© Professor Jonh Cleidson da Silva · Matemática em Segundos</div></footer>
+</body>
+</html>
